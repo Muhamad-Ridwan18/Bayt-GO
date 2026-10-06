@@ -3,6 +3,7 @@
 namespace App\Services\Moota;
 
 use App\Models\BookingPayment;
+use App\Support\IntlPhone;
 use App\Support\PaymentFlowLog;
 use Illuminate\Support\Facades\Route;
 use RuntimeException;
@@ -48,23 +49,29 @@ final class MootaBookingChargeService
             $name = 'Pelanggan';
         }
 
-        $phoneRaw = ($customer !== null && filled($customer->phone))
-            ? (string) preg_replace('/\D+/', '', (string) $customer->phone)
-            : '';
+        // Moota: phone wajib digit-only (digits_between:1,20), tanpa prefiks "+".
         $phone = null;
-        if ($phoneRaw !== '' && str_starts_with($phoneRaw, '0')) {
-            $phone = '+62'.substr($phoneRaw, 1);
-        } elseif ($phoneRaw !== '' && str_starts_with($phoneRaw, '62')) {
-            $phone = '+'.$phoneRaw;
-        } elseif ($phoneRaw !== '') {
-            $phone = '+62'.$phoneRaw;
+        if ($customer !== null && filled($customer->phone)) {
+            $normalized = IntlPhone::normalize((string) $customer->phone);
+            if (is_string($normalized) && $normalized !== '') {
+                $phone = strlen($normalized) > 20 ? substr($normalized, 0, 20) : $normalized;
+            } else {
+                $digits = (string) preg_replace('/\D+/', '', (string) $customer->phone);
+                if ($digits !== '' && str_starts_with($digits, '0')) {
+                    $digits = '62'.substr($digits, 1);
+                }
+                if ($digits !== '' && strlen($digits) <= 20) {
+                    $phone = $digits;
+                }
+            }
         }
 
-        $customers = [
+        $customers = array_filter([
             'name' => $name,
-            'email' => isset($customer?->email) ? (string) $customer->email : null,
+            'email' => isset($customer?->email) && filled($customer->email) ? (string) $customer->email : null,
             'phone' => $phone,
-        ];
+        ], static fn ($v) => $v !== null && $v !== '');
+
 
         $itemName = __('bookings.payment.moota_line_item');
 
