@@ -223,7 +223,15 @@
                             </div>
                         </section>
 
-                        <section class="ui-booking-section-card ui-stack-compact">
+                        @php
+                            // Booking 1 hari: hotel & penyambutan disembunyikan, sisa hanya add-on tur (Private).
+                            $singleDayAddOnsOnly = $page->isSingleDay;
+                            $showAddonsSection = ! $singleDayAddOnsOnly || ($private && $private->addOns->isNotEmpty());
+                        @endphp
+                        @if ($showAddonsSection)
+                        <section class="ui-booking-section-card ui-stack-compact"
+                            @if ($singleDayAddOnsOnly && $group) x-show="!serviceIsGroup" x-cloak @endif
+                        >
                             <div>
                                 <h2 class="text-sm font-bold text-slate-900">{{ __('marketplace.panel.addons_toggle') }}</h2>
                             </div>
@@ -295,6 +303,7 @@
                                     @endif
                             </div>
                         </section>
+                        @endif
 
                         <div class="border-t border-slate-100 pt-4">
                             <button type="button" @click="nextStep()" class="ui-btn-primary w-full py-3.5 text-base font-bold">
