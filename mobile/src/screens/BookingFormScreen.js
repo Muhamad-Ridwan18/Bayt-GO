@@ -49,10 +49,10 @@ export default function BookingFormScreen({ navigation, route }) {
   const activeService = serviceType === 'private' ? privateService : groupService;
   const minPax = activeService?.min_pilgrims ?? 1;
   const maxPax = activeService?.max_pilgrims ?? 50;
-  // Booking 1 hari: opsi hotel & penyambutan Muthowif tidak berlaku.
+  // Booking 1 hari: opsi hotel tidak berlaku.
   const isSingleDay = billingNightsInclusive(startDate, endDate || startDate) <= 1;
   const canHotel = !isSingleDay && (activeService?.same_hotel_price_per_day || 0) > 0;
-  const canTransport = !isSingleDay && (activeService?.transport_price_flat || 0) > 0;
+  const canTransport = (activeService?.transport_price_flat || 0) > 0;
   const addOns = serviceType === 'private' ? (privateService?.add_ons || []) : [];
 
   useEffect(() => {

@@ -223,15 +223,7 @@
                             </div>
                         </section>
 
-                        @php
-                            // Booking 1 hari: hotel & penyambutan disembunyikan, sisa hanya add-on tur (Private).
-                            $singleDayAddOnsOnly = $page->isSingleDay;
-                            $showAddonsSection = ! $singleDayAddOnsOnly || ($private && $private->addOns->isNotEmpty());
-                        @endphp
-                        @if ($showAddonsSection)
-                        <section class="ui-booking-section-card ui-stack-compact"
-                            @if ($singleDayAddOnsOnly && $group) x-show="!serviceIsGroup" x-cloak @endif
-                        >
+                        <section class="ui-booking-section-card ui-stack-compact">
                             <div>
                                 <h2 class="text-sm font-bold text-slate-900">{{ __('marketplace.panel.addons_toggle') }}</h2>
                             </div>
@@ -246,8 +238,7 @@
                                                 $groupTransportAvailable = ($group->transport_price_flat ?? null) !== null && (float) $group->transport_price_flat > 0;
                                             @endphp
 
-                                            @unless ($page->isSingleDay)
-                                            @include('layanan.partials.booking-addon-choices', [
+                                                                                        @include('layanan.partials.booking-addon-choices', [
                                                 'hotelAvailable' => $groupHotelAvailable,
                                                 'transportAvailable' => $groupTransportAvailable,
                                                 'hotelPricePerDay' => (int) ($group->same_hotel_price_per_day ?? 0),
@@ -255,9 +246,9 @@
                                                 'oldWithSameHotel' => $page->oldWithSameHotel,
                                                 'oldWithTransport' => $page->oldWithTransport,
                                                 'accent' => 'brand',
+                                                'hideHotel' => $page->isSingleDay,
                                                 'idSuffix' => 'group',
                                             ])
-                                            @endunless
                                         </fieldset>
                                     @endif
 
@@ -287,8 +278,7 @@
                                                 <p class="text-xs text-slate-600">{{ __('marketplace.panel.no_private_addons') }}</p>
                                             @endif
 
-                                            @unless ($page->isSingleDay)
-                                            @include('layanan.partials.booking-addon-choices', [
+                                                                                        @include('layanan.partials.booking-addon-choices', [
                                                 'hotelAvailable' => $privateHotelAvailable,
                                                 'transportAvailable' => $privateTransportAvailable,
                                                 'hotelPricePerDay' => (int) ($private->same_hotel_price_per_day ?? 0),
@@ -296,14 +286,13 @@
                                                 'oldWithSameHotel' => $page->oldWithSameHotel,
                                                 'oldWithTransport' => $page->oldWithTransport,
                                                 'accent' => 'amber',
+                                                'hideHotel' => $page->isSingleDay,
                                                 'idSuffix' => 'private',
                                             ])
-                                            @endunless
                                         </fieldset>
                                     @endif
                             </div>
                         </section>
-                        @endif
 
                         <div class="border-t border-slate-100 pt-4">
                             <button type="button" @click="nextStep()" class="ui-btn-primary w-full py-3.5 text-base font-bold">

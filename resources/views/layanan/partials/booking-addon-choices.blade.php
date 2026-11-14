@@ -7,6 +7,7 @@
     'oldWithTransport' => false,
     'accent' => 'brand',
     'idSuffix' => '',
+    'hideHotel' => false,
 ])
 
 @php
@@ -29,6 +30,7 @@
 @endphp
 
 <div class="space-y-5" x-data="{ hotelHelpOpen: false, transportHelpOpen: false }">
+    @unless ($hideHotel)
     <div class="space-y-2.5">
         <div class="flex items-center gap-2">
             <p class="text-sm font-semibold text-slate-800">{{ __('marketplace.panel.hotel_provides_question') }}</p>
@@ -66,6 +68,7 @@
             <p class="text-sm text-slate-500">{{ __('marketplace.panel.hotel_provides_unavailable') }}</p>
         @endif
     </div>
+    @endunless
 
     <div class="space-y-2.5">
         <div class="flex items-center gap-2">
@@ -105,6 +108,7 @@
         @endif
     </div>
 
+    @unless ($hideHotel)
     <div
         x-show="hotelHelpOpen"
         x-cloak
@@ -137,6 +141,8 @@
             </div>
         </div>
     </div>
+
+    @endunless
 
     <div
         x-show="transportHelpOpen"

@@ -746,10 +746,10 @@ class BookingController extends Controller
                 $selectedAddOnIds = $ids;
             }
 
-            // Booking 1 hari: opsi hotel & penyambutan tidak berlaku.
+            // Booking 1 hari: opsi hotel tidak berlaku (penyambutan tetap boleh).
             $isSingleDay = $start->isSameDay($end);
             $withSameHotel = ! $isSingleDay && $request->boolean('with_same_hotel');
-            $withTransport = ! $isSingleDay && $request->boolean('with_transport');
+            $withTransport = $request->boolean('with_transport');
 
             if ($withSameHotel && (($service->same_hotel_price_per_day ?? null) === null || (float) $service->same_hotel_price_per_day <= 0)) {
                 throw ValidationException::withMessages([

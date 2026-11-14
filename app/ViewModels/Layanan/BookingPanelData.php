@@ -88,9 +88,9 @@ final class BookingPanelData
 
         $isSingleDay = ! empty($intent['start']) && ! empty($intent['end']) && $intent['start'] === $intent['end'];
 
-        // Pertanyaan hotel & penyambutan hanya relevan untuk booking lebih dari 1 hari.
+        // Pertanyaan hotel hanya relevan untuk booking lebih dari 1 hari.
         $oldWithSameHotel = ! $isSingleDay && (bool) old('with_same_hotel', false);
-        $oldWithTransport = ! $isSingleDay && (bool) old('with_transport', false);
+        $oldWithTransport = (bool) old('with_transport', false);
         $oldAddOnIds = collect(old('add_on_ids', []))->map(fn ($id) => (string) $id)->all();
 
         $docErrorFields = ['ticket_outbound', 'ticket_return', 'passport', 'itinerary', 'visa'];
