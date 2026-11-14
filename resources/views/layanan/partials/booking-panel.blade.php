@@ -238,6 +238,7 @@
                                                 $groupTransportAvailable = ($group->transport_price_flat ?? null) !== null && (float) $group->transport_price_flat > 0;
                                             @endphp
 
+                                            @unless ($page->isSingleDay)
                                             @include('layanan.partials.booking-addon-choices', [
                                                 'hotelAvailable' => $groupHotelAvailable,
                                                 'transportAvailable' => $groupTransportAvailable,
@@ -248,6 +249,7 @@
                                                 'accent' => 'brand',
                                                 'idSuffix' => 'group',
                                             ])
+                                            @endunless
                                         </fieldset>
                                     @endif
 
@@ -277,6 +279,7 @@
                                                 <p class="text-xs text-slate-600">{{ __('marketplace.panel.no_private_addons') }}</p>
                                             @endif
 
+                                            @unless ($page->isSingleDay)
                                             @include('layanan.partials.booking-addon-choices', [
                                                 'hotelAvailable' => $privateHotelAvailable,
                                                 'transportAvailable' => $privateTransportAvailable,
@@ -287,6 +290,7 @@
                                                 'accent' => 'amber',
                                                 'idSuffix' => 'private',
                                             ])
+                                            @endunless
                                         </fieldset>
                                     @endif
                             </div>

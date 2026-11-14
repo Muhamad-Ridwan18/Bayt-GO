@@ -33,6 +33,7 @@ final class BookingPanelData
         public readonly string $changeDatesUrl,
         public readonly bool $canSubmit,
         public readonly array $bookingFormConfig,
+        public readonly bool $isSingleDay = false,
     ) {}
 
     /**
@@ -85,8 +86,11 @@ final class BookingPanelData
         }
         $defaultPilgrim = (int) old('pilgrim_count', $pilgrimFromQuery ?? (($selectedService === 'private') ? $pBounds['min'] : $gBounds['min']));
 
-        $oldWithSameHotel = (bool) old('with_same_hotel', false);
-        $oldWithTransport = (bool) old('with_transport', false);
+        $isSingleDay = ! empty($intent['start']) && ! empty($intent['end']) && $intent['start'] === $intent['end'];
+
+        // Pertanyaan hotel & penyambutan hanya relevan untuk booking lebih dari 1 hari.
+        $oldWithSameHotel = ! $isSingleDay && (bool) old('with_same_hotel', false);
+        $oldWithTransport = ! $isSingleDay && (bool) old('with_transport', false);
         $oldAddOnIds = collect(old('add_on_ids', []))->map(fn ($id) => (string) $id)->all();
 
         $docErrorFields = ['ticket_outbound', 'ticket_return', 'passport', 'itinerary', 'visa'];
@@ -152,6 +156,7 @@ final class BookingPanelData
             changeDatesUrl: $changeDatesUrl,
             canSubmit: $canSubmit,
             bookingFormConfig: $bookingFormConfig,
+            isSingleDay: $isSingleDay,
         );
     }
 
