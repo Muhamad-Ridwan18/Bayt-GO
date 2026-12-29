@@ -758,5 +758,12 @@ return [
         'starts_in_days' => 'Mulai :days hari lagi',
         'ended' => 'Periode selesai',
         'service_day' => 'Hari ke-:current/:total',
+        'settle_button' => 'Settlement manual',
+        'settle_confirm' => 'Tandai pesanan :code sebagai SUDAH DIBAYAR? Pastikan uang jamaah benar-benar sudah masuk ke rekening.',
+        'settle_ok' => 'Settlement manual berhasil: :code kini berstatus dibayar.',
+        'settle_already_paid' => 'Pesanan ini sudah berstatus dibayar.',
+        'settle_not_allowed' => 'Settlement manual hanya untuk pesanan berstatus dikonfirmasi dan belum dibayar.',
+        'settle_no_payment' => 'Tidak ada baris pembayaran yang bisa di-settle untuk pesanan ini.',
+        'settle_failed' => 'Settlement manual gagal: :error',
     ],
 ];

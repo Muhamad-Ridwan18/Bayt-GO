@@ -271,6 +271,19 @@
                         @endif
                     </div>
 
+                    @if (app(\App\Services\Admin\ManualBookingSettlementService::class)->canSettle($booking))
+                        <div class="col-span-2 flex justify-end sm:col-span-3 lg:col-span-12">
+                            <form method="POST" action="{{ route('admin.service_monitor.settle', $booking) }}"
+                                  onsubmit="return confirm(@js(__('admin.service_monitor.settle_confirm', ['code' => $booking->booking_code])))">
+                                @csrf
+                                <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700">
+                                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                    {{ __('admin.service_monitor.settle_button') }}
+                                </button>
+                            </form>
+                        </div>
+                    @endif
+
                     {{-- Item layanan + rincian harga --}}
                     <div class="col-span-2 sm:col-span-3 lg:col-span-12 grid gap-3 lg:grid-cols-2">
                         <div>

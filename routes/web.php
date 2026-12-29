@@ -377,6 +377,7 @@ Route::middleware('auth')->group(function () {
         Route::post('perusahaan-menunggu/{user}/approve', [CompanyApprovalController::class, 'approve'])->name('company_approval.approve');
         Route::get('pantau-layanan', [ServiceMonitorController::class, 'index'])->name('service_monitor.index');
         Route::get('pantau-layanan/fragment', [ServiceMonitorController::class, 'fragment'])->name('service_monitor.fragment');
+        Route::post('pantau-layanan/{booking}/settlement', [ServiceMonitorController::class, 'settle'])->name('service_monitor.settle');
         Route::get('insiden-darurat/live-index-fragment', [BookingEmergencyController::class, 'indexLiveFragment'])->name('emergency.index.live-fragment');
         Route::get('insiden-darurat/open-report-count', [BookingEmergencyController::class, 'openReportCount'])->name('emergency.open-report-count');
         Route::get('insiden-darurat', [BookingEmergencyController::class, 'index'])->name('emergency.index');

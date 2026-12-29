@@ -758,5 +758,12 @@ return [
         'starts_in_days' => 'Starts in :days days',
         'ended' => 'Period ended',
         'service_day' => 'Day :current/:total',
+        'settle_button' => 'Manual settlement',
+        'settle_confirm' => 'Mark booking :code as PAID? Make sure the customer\'s money has actually arrived in the bank account.',
+        'settle_ok' => 'Manual settlement done: :code is now paid.',
+        'settle_already_paid' => 'This booking is already paid.',
+        'settle_not_allowed' => 'Manual settlement only applies to confirmed, unpaid bookings.',
+        'settle_no_payment' => 'No payment row available to settle for this booking.',
+        'settle_failed' => 'Manual settlement failed: :error',
     ],
 ];
